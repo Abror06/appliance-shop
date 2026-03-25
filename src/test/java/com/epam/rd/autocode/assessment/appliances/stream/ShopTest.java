@@ -212,7 +212,7 @@ class ShopTest {
     void givenId_whenFindManufacturerById_thenManufacturer() throws Exception {
         final Set<Manufacturer> manufacturers = readManufacturers();
         final Shop shop = new Shop();
-        manufacturers.forEach(manufacturer -> shop.addManufacturer(manufacturer));
+        manufacturers.forEach(shop::addManufacturer);
 
         final Manufacturer expected = getManufacturer(4L);
         final Manufacturer actual = shop.findManufacturerById(4L);
@@ -224,7 +224,7 @@ class ShopTest {
     void givenId_whenFindManufacturerById_thenRuntimeException() throws Exception {
         final Set<Manufacturer> manufacturers = readManufacturers();
         final Shop shop = new Shop();
-        manufacturers.forEach(manufacturer -> shop.addManufacturer(manufacturer));
+        manufacturers.forEach(shop::addManufacturer);
 
         RuntimeException thrown = assertThrows(RuntimeException.class, () -> {
             final Manufacturer actual = shop.findManufacturerById(25);
@@ -237,7 +237,7 @@ class ShopTest {
     void givenName_whenFindManufacturerByName_thenManufacturer() throws Exception {
         final Set<Manufacturer> manufacturers = readManufacturers();
         final Shop shop = new Shop();
-        manufacturers.forEach(manufacturer -> shop.addManufacturer(manufacturer));
+        manufacturers.forEach(shop::addManufacturer);
 
         final Manufacturer expected = getManufacturer(2);
         final Manufacturer actual = shop.findManufacturerByName("Dell");
@@ -249,7 +249,7 @@ class ShopTest {
     void givenName_whenFindManufacturerByName_thenRuntimeException() throws Exception {
         final Set<Manufacturer> manufacturers = readManufacturers();
         final Shop shop = new Shop();
-        manufacturers.forEach(manufacturer -> shop.addManufacturer(manufacturer));
+        manufacturers.forEach(shop::addManufacturer);
 
         RuntimeException thrown = assertThrows(RuntimeException.class, () -> {
             final Manufacturer actual = shop.findManufacturerByName("25");
@@ -352,7 +352,7 @@ class ShopTest {
     void givenOrders_whenFindCheaperOrder_thenCheaperOrder() throws Exception {
         final Shop shop = new Shop();
         final Set<Order> orders = readOrders();
-        orders.forEach(order -> shop.addOrder(order));
+        orders.forEach(shop::addOrder);
 
         Order expected = getOrderById(3);
 
@@ -375,7 +375,7 @@ class ShopTest {
     void givenOrders_whenFindExpensiveOrder_thenExpensiveOrder() throws Exception {
         final Shop shop = new Shop();
         final Set<Order> orders = readOrders();
-        orders.forEach(order -> shop.addOrder(order));
+        orders.forEach(shop::addOrder);
 
         Order expected = getOrderById(4);
         Order actual = shop.findMostExpensiveOrder();

@@ -1,5 +1,30 @@
 package com.epam.rd.autocode.assessment.appliances.model;
 
 public class Manufacturer {
-    //Implement code here
+    private long id;
+    private String name;
+
+    public Manufacturer() {
+    }
+
+    public Manufacturer(long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
